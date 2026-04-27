@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <!-- this is just to make sure everything scales properly on mobile, otherwise it looks a bit broken on smaller screens -->
+
+  <title>UniCornEr</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2.3">
+  <!-- version added so browser doesn’t keep caching old CSS when I change stuff -->
+</head>
+
+<body>
+
+<header class="navbar">
+  <!-- logo + brand name, I wrapped it in a link so clicking it can always take you back home -->
+  <a href="#index.html" class="logo-container">
+    <img src="images/coffee.png" alt="Logo" class="logo-img">
+    <span class="logo-text">UniCornEr</span>
+  </a>
+
+  <!-- mobile menu icon, this is what triggers the dropdown menu on smaller screens -->
+  <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  <!-- toggleMenu() is in JS, it just shows/hides nav links on mobile -->
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#planner">Planner</a></li>
+    <li><a href="#progress">Progress</a></li>
+  </ul>
+
+  <!-- dark/light mode toggle, I used an icon button instead of text because it looks cleaner -->
+  <button id="modeToggle">
+    <img src="images/moon.png" alt="Toggle Mode" class="moon-icon">
+  </button>
+  <!-- JS swaps themes by toggling classes on body (bit easier than rewriting styles manually) -->
+</header>
+
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>
+      Sipping coffee, smashing goals
+      <img src="images/cup.png" alt="Cup Icon" class="cup-icon">
+    </h1>
+
+    <p>
+      A mystical space where caffeine meets productivity and unicorns never miss a deadline.
+    </p>
+  </div>
+</section>
+
+
+<!-- CALENDAR / DEADLINE PLANNER -->
+<section id="planner" class="card">
+  <div class="calendar-header">
+    <!-- switching months, these buttons call JS to shift calendar forward/back -->
+    <button onclick="changeMonth(-1)">◀</button>
+
+    <h2 id="monthLabel">Deadlines</h2>
+    <!-- this gets updated dynamically in JS depending on selected month -->
+
+    <button onclick="changeMonth(1)">▶</button>
+  </div>
+
+  <div id="calendar"></div>
+  <!-- JS basically builds the whole calendar grid here instead of hardcoding it -->
+
+  <div id="popup" class="popup hidden"></div>
+  <!-- this popup shows extra info when clicking a date (like deadlines or notes) -->
+</section>
+
+
+<!-- TASK SYSTEM -->
+<section class="card">
+  <h2>📝 Revision Tasks</h2>
+
+  <!-- input for task name -->
+  <input type="text" id="taskInput" placeholder="what do you need to revise...">
+
+  <!-- optional date so tasks can be linked to deadlines -->
+  <input type="date" id="taskDate">
+
+  <button onclick="addTask()">Add</button>
+  <!-- addTask() pushes new task into list -->
+
+  <ul id="taskList"></ul>
+  <!-- JS dynamically renders tasks here so I don’t have to manually edit HTML every time -->
+</section>
+
+
+<!-- PROGRESS TRACKER -->
+<section id="progress" class="card">
+  <h2>🎯 Grade Goal</h2>
+
+  <!-- user sets target grade -->
+  <input type="number" id="goalInput" placeholder="target grade %">
+  <button onclick="setGoal()">Set Goal</button>
+
+  <!-- user logs actual grades they get -->
+  <input type="number" id="gradeInput" placeholder="enter achieved grade">
+  <button onclick="addGrade()">Add Grade</button>
+
+  <div class="progress-bar">
+    <div id="progressFill"></div>
+  </div>
+  <!-- JS adjusts width of this bar based on how close you are to your goal -->
+</section>
+
+
+<!-- STUDY TIMER -->
+<section class="card">
+  <h2>⏱ Study Timer</h2>
+
+  <p id="timer">25:00</p>
+  <!-- default pomodoro-style timer -->
+
+  <button onclick="startTimer()">Start</button>
+  <!-- startTimer() runs countdown logic in JS (setInterval etc.) -->
+</section>
+
+
+<footer>
+  <div class="footer-content">
+    <p>
+      made with 
+      <img src="images/magic-wand.png" alt="Magic Wand" class="footer-icon">
+      stardust and 0 hours of sleep
+    </p>
+
+    <div class="footer-links">
+      <a href="mailto:csmyvasc@ljmu.ac.uk">Email</a> | 
+      <a href="https://github.com/yannefv">GitHub</a>
+    </div>
+
+    <p class="copyright">
+      &copy; 2026 UniCornEr | All rights reserved
+    </p>
+  </div>
+</footer>
+
+
+<!-- SCRIPT FILE -->
+<script src="script.js"></script>
+
+<!-- 
+My index page basically handles everything interactive:
+- menu toggle (mobile nav)
+- dark/light mode switching
+- calendar generation + month switching
+- task adding + storing
+- progress bar calculations
+- timer logic
+
+I kept it separate so the HTML doesn’t get messy and it’s easier to debug when something breaks
+-->
+
+</body>
+</html>

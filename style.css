@@ -1,0 +1,395 @@
+/* I started with a reset to make sure everything looks the same in different browsers. 
+   I chose Poppins as the font because it feels clean and aesthetic. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  font-size: 18px;
+}
+
+/* I set up a theme system using variables. This made it way easier to switch 
+   to dark mode later because I only had to update these values once. */
+:root {
+  --bg: #fff6f9;
+  --card: #ffffff;
+  --accent: #f8c8dc;
+  --text: #333;
+  --nav-text: #1e1e1e; /* Used a dark grey for better contrast on the light pink */
+  --soft: #f4cdd7;
+  --highlight: #f0416d;
+}
+
+/* These are the color overrides for dark mode. I went with a deep purple/blue vibe 
+   to keep it looking "dreamy" rather than just a boring black. */
+.dark {
+  --bg: #1e1e2f;
+  --card: #2a2a40;
+  --accent: #c084fc;
+  --text: #f5f5f5;
+  --nav-text: #ffffff; 
+  --soft: #3a3a55;
+  --highlight: #c084fc;
+}
+
+/* I added a transition here so the background swap doesn't hurt your eyes when toggling. */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* I used flexbox for the navbar to keep the logo on the left and links in the center. */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: var(--accent);
+}
+
+/* I grouped the logo image and text in a container so I could align them perfectly. */
+.logo-container {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 10px; 
+}
+
+.logo-img {
+  width: 80px; 
+  height: 80px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--nav-text);
+  letter-spacing: -0.5px;
+}
+
+/* This is the moon toggle button. I kept the background transparent so it blends in. */
+#modeToggle {
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.moon-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: var(--nav-text);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* I added a tiny lift effect on hover just to make the links feel more interactive. */
+.nav-links a:hover {
+  color: var(--highlight); 
+  transform: translateY(-2px);
+}
+
+/* In dark mode, I decided to make the link hover black to make it really pop 
+   against the purple background. */
+.dark .nav-links a:hover {
+  color: #000000;
+}
+
+/* This handles the toggle button size specifically. */
+#modeToggle {
+  font-size: 50px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+/* I hid the menu icon by default and only show it on smaller screens using media queries. */
+.menu-icon { display: none; }
+
+@media(max-width: 800px){
+  .menu-icon { display:block; }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+  }
+  .nav-links.active { display:flex; }
+}
+
+/* Hero section - I used flex-direction column to stack the text and coffee icon. */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+/* I used display flex here to keep the title and the cup icon on the same horizontal line. */
+.hero-content h1 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  line-height: 1.2;
+  display: flex;   
+  align-items: center; 
+  justify-content: center;
+  gap: 1px;  
+}
+
+.cup-icon {
+  width: 150px;    
+  height: 150px;
+  object-fit: contain;
+  animation: gentleBounce 3s infinite ease-in-out;
+}
+
+/* I added this bounce animation to make the unicorn's coffee feel "magical." */
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero p {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* For the cards, I used asymmetric border-radius to give them a more custom, soft feel. */
+.card {
+  background: var(--card);
+  margin: 18px auto;
+  padding: 20px;
+  width: min(92%, 900px);
+  border-radius: 18px 28px 18px 28px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  animation: fadeUp 0.5s ease;
+  transition: 0.3s ease;
+}
+
+/* A simple fade-in so the content doesn't just "flash" onto the screen. */
+@keyframes fadeUp {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* I used a 7 column grid for the calendar because it's the most efficient way to align weeks. */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.day {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--soft);
+  cursor: pointer;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.day:hover { transform: scale(1.05); }
+
+/* This highlight class is triggered via JavaScript when a date matches my JSON data. */
+.deadline { background: var(--highlight); color: white; }
+
+/* Fixed positioning for the popup so it stays in the center regardless of scrolling. */
+.popup {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.hidden { display:none; }
+
+/* I increased the width of the task input because the placeholder text was getting cut off. */
+#taskInput {
+  width: 250px; 
+  max-width: 100%; 
+}
+
+/* Styled all inputs to match the "soft" theme with custom pink/purple borders. */
+input {
+  padding: 10px 15px;
+  border: 2px solid var(--soft); 
+  border-radius: 10px; 
+  outline: none;
+  background: var(--card); 
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+/* Focused state for light mode - pink glow. */
+input:focus {
+  border-color: var(--highlight);
+  box-shadow: 0 0 8px rgba(240, 65, 109, 0.2);
+}
+
+/* Focused state for dark mode - purple glow. */
+.dark input:focus {
+  border-color: #c084fc; 
+  box-shadow: 0 0 8px rgba(192, 132, 252, 0.3);
+}
+
+button {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  cursor: pointer;
+  color: var(--nav-text);
+  font-weight: bold;
+}
+
+/* Progress bar container. */
+.progress-bar {
+  height: 18px;
+  background: #ddd;
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* This is the dynamic part of the bar; the width is updated in script.js. 
+   I used a gradient to make it look a bit more fancy. */
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8fab, #c084fc);
+  transition: 0.4s;
+}
+
+#timer {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+/* I styled the footer to match the navbar to create a balanced "sandwich" layout. */
+footer {
+  background: var(--accent); 
+  padding: 30px 10px;
+  text-align: center;
+  margin-top: 50px;
+  color: var(--nav-text);
+  line-height: 1.6;
+}
+
+.footer-links a {
+  color: var(--nav-text);
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 5px;
+}
+
+.footer-links a:hover {
+  color: var( --highlight);
+}
+
+.dark .footer-links a:hover {
+  color: #000000; 
+}
+
+.footer-icon {
+  width: 40px; 
+  height: 40px;
+  vertical-align: middle; 
+  margin: 0 3px;  
+  object-fit: contain;
+}
+
+/* A fun little rotate effect when you hover over the magic wand. */
+.footer-icon:hover {
+  transform: rotate(20deg);
+  transition: 0.3s ease;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  margin-top: 10px;
+  opacity: 0.9;
+  color: var(--nav-text);
+  font-weight: 600;
+}
+
+/* Media Queries for responsiveness. 
+   I had to adjust the flex behavior for mobile so the logo and icon wrap nicely. */
+@media screen and (max-width: 768px) {
+  .card {
+    width: 95%;
+    padding: 15px;
+  }
+  h1 { font-size: 1.6rem; }
+  
+  input {
+    width: auto; 
+    max-width: 100%;
+  }
+
+  .navbar { padding: 15px 2%; }
+  .logo-text { font-size: 20px; }
+  .nav-links { display: none; } 
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+    flex-direction: row; 
+    flex-wrap: wrap;    
+  }
+  .cup-icon {
+    width: 150px;
+    height: 150px;
+  }
+  
+  #calendar {
+    gap: 4px;
+  }
+  .day {
+    min-height: 40px;
+    font-size: 0.9rem;
+  }
+  #timer {
+    font-size: 2.2rem;
+  }
+  .logo {
+    font-size: 20px;
+  }
+}
+
